@@ -4,6 +4,7 @@ import '../core/app_theme.dart';
 import '../data/app_database.dart';
 import '../providers/app_provider.dart';
 import '../widgets/star_crescent_emblem.dart';
+import '../widgets/app_hero_cover.dart';
 import 'prophet_duas_screen.dart';
 import 'dua_detail_screen.dart';
 import 'salah_aljamal_screen.dart';
@@ -20,142 +21,100 @@ class HomeScreen extends StatelessWidget {
       body: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
-            child: Container(
-              decoration: const BoxDecoration(
-                gradient: AppTheme.heroGradient,
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(32),
-                  bottomRight: Radius.circular(32),
-                ),
-              ),
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
               child: SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // واجهة الغلاف المطابقة تماماً لطلب المستخدم والمواصفات البصرية المرفقة
+                    const AppHeroCover(),
+                    const SizedBox(height: 20),
+                    // دعاء متجدد مميز
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        gradient: AppTheme.heroGradient,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: const Color(0xFFD4AF37),
+                          width: 1.5,
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Row(
+                          Row(
                             children: [
-                              StarCrescentEmblem(size: 36),
-                              SizedBox(width: 12),
+                              const Icon(Icons.auto_awesome_rounded,
+                                  color: Color(0xFFD4AF37), size: 20),
+                              const SizedBox(width: 8),
                               Text(
-                                'دعاء الانبياء',
-                                style: TextStyle(
-                                  color: AppTheme.onHero,
-                                  fontSize: 22,
+                                'دعاء متجدد من: ${featuredDua.prophetName}',
+                                style: const TextStyle(
+                                  color: Colors.white,
                                   fontWeight: FontWeight.bold,
+                                  fontSize: 14,
                                 ),
                               ),
                             ],
                           ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.2),
-                              borderRadius: BorderRadius.circular(20),
+                          const SizedBox(height: 12),
+                          Text(
+                            featuredDua.text,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                              height: 1.6,
+                              fontFamily: 'serif',
+                              fontWeight: FontWeight.w700,
                             ),
-                            child: const Text(
-                              'القرآن والسنة',
-                              style: TextStyle(
-                                color: AppTheme.onHero,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 12),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                featuredDua.source,
+                                style: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.85),
+                                  fontSize: 12,
+                                ),
                               ),
-                            ),
+                              TextButton.icon(
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          DuaDetailScreen(dua: featuredDua),
+                                    ),
+                                  );
+                                },
+                                icon: const Icon(Icons.arrow_forward_rounded,
+                                    size: 16, color: Colors.white70),
+                                label: const Text(
+                                  'تدبر الدعاء',
+                                  style: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
-                      const SizedBox(height: 24),
-                      // Hero Featured Dua Card
-                      Container(
-                        padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.4),
-                            width: 1.5,
-                          ),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                const Icon(Icons.auto_awesome_rounded,
-                                    color: Colors.white, size: 20),
-                                const SizedBox(width: 8),
-                                Text(
-                                  'دعاء متجدد من: ${featuredDua.prophetName}',
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 14,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 12),
-                            Text(
-                              featuredDua.text,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 18,
-                                height: 1.6,
-                                fontFamily: 'serif',
-                                fontWeight: FontWeight.w700,
-                              ),
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            const SizedBox(height: 12),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  featuredDua.source,
-                                  style: TextStyle(
-                                    color: Colors.white.withValues(alpha: 0.85),
-                                    fontSize: 12,
-                                  ),
-                                ),
-                                TextButton.icon(
-                                  onPressed: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) =>
-                                            DuaDetailScreen(dua: featuredDua),
-                                      ),
-                                    );
-                                  },
-                                  icon: const Icon(Icons.arrow_forward_rounded,
-                                      size: 16, color: Colors.white70),
-                                  label: const Text(
-                                    'تدبر الدعاء',
-                                    style: TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.all(AppTheme.pagePadding),
+              padding: const EdgeInsets.symmetric(horizontal: AppTheme.pagePadding),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
