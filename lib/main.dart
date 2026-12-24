@@ -33,10 +33,35 @@ class AnbiyaDuaApp extends StatelessWidget {
       builder: (context, child) {
         return Directionality(
           textDirection: TextDirection.rtl,
-          child: child ?? const SizedBox.shrink(),
+          child: Builder(
+            builder: (context) {
+              return Column(
+                children: [
+                  Container(
+                    width: double.infinity,
+                    color: const Color(0xFF072B5C),
+                    padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
+                    child: const Text(
+                      'بسم الله الرحمن الرحيم',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                        fontFamily: 'serif',
+                        decoration: TextDecoration.none,
+                      ),
+                    ),
+                  ),
+                  Expanded(child: child ?? const SizedBox.shrink()),
+                ],
+              );
+            },
+          ),
         );
       },
       home: const MainContainerScreen(),
     );
   }
 }
+

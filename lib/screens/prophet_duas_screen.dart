@@ -67,6 +67,7 @@ class _ProphetDuasScreenState extends State<ProphetDuasScreen> {
                     label: Text(cat),
                     selected: isSelected,
                     selectedColor: AppTheme.primaryColor,
+                    checkmarkColor: Colors.white,
                     labelStyle: TextStyle(
                       color: isSelected ? Colors.white : Theme.of(context).colorScheme.onSurface,
                       fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
@@ -152,7 +153,6 @@ class _ProphetDuasScreenState extends State<ProphetDuasScreen> {
                                     fontFamily: 'serif',
                                     height: 1.6,
                                   ),
-                                  // تأكيد عرض النص كاملاً بدون قطع بـ (...) خصوصاً الآيات والأحاديث
                                 ),
                                 const SizedBox(height: 12),
                                 Row(
@@ -200,3 +200,4 @@ class _ProphetDuasScreenState extends State<ProphetDuasScreen> {
     );
   }
 }
+
