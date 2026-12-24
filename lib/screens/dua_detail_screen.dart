@@ -73,7 +73,7 @@ class DuaDetailScreen extends StatelessWidget {
     if (source.contains('الطلاق')) return 65;
     if (source.contains('التحريم')) return 66;
     if (source.contains('الملك')) return 67;
-    if (source.contains('القلم')) no_ayah: return 68;
+    if (source.contains('القلم')) return 68;
     if (source.contains('نوح')) return 71;
     if (source.contains('الجن')) return 72;
     if (source.contains('المزمل')) return 73;
@@ -128,7 +128,7 @@ class DuaDetailScreen extends StatelessWidget {
             icon: const Icon(Icons.share_rounded),
             onPressed: () {
               Share.share(
-                '${currentDua.title}\n\n${currentDua.text}\n\n(${currentDua.source})\n\nمتوفر في تطبيق أدعية الأنبياء',
+                '${currentDua.title}\n\n${currentDua.text}\n\n(${currentDua.source})\n\nمتوفر في تطبيق دعاء الانبياء',
               );
             },
           ),
@@ -283,4 +283,3 @@ class DuaDetailScreen extends StatelessWidget {
     );
   }
 }
-

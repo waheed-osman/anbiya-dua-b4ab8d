@@ -42,7 +42,7 @@ class HomeScreen extends StatelessWidget {
                               StarCrescentEmblem(size: 36),
                               SizedBox(width: 12),
                               Text(
-                                'أدعية الأنبياء',
+                                'دعاء الانبياء',
                                 style: TextStyle(
                                   color: AppTheme.onHero,
                                   fontSize: 22,
@@ -198,7 +198,7 @@ class HomeScreen extends StatelessWidget {
                                   ),
                                   SizedBox(height: 4),
                                   Text(
-                                    'أدعية الأنبياء (استماع أونلاين مباشر)',
+                                    'دعاء الانبياء (استماع أونلاين مباشر)',
                                     style: TextStyle(
                                       color: Colors.white70,
                                       fontSize: 13,
@@ -350,4 +350,3 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
-

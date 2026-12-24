@@ -25,7 +25,7 @@ class AnbiyaDuaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'أدعية الأنبياء',
+      title: 'دعاء الانبياء',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
@@ -64,4 +64,3 @@ class AnbiyaDuaApp extends StatelessWidget {
     );
   }
 }
-
