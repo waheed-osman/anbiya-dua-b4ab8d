@@ -137,7 +137,7 @@ class HomeScreen extends StatelessWidget {
                                   label: const Text(
                                     'تدبر الدعاء',
                                     style: TextStyle(
-                                        color: Colors.white70,
+                                        color: Colors.white,
                                         fontWeight: FontWeight.bold),
                                   ),
                                 ),
@@ -294,4 +294,3 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
-

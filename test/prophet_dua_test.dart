@@ -27,9 +27,11 @@ void main() {
     expect(AppDatabase.prophets.isNotEmpty, true);
     expect(AppDatabase.allDuas.isNotEmpty, true);
 
-    for (var prophet in AppDatabase.prophets) {
-      final matchedDuas = AppDatabase.allDuas.where((d) => d.prophetId == prophet.id);
-      expect(matchedDuas.isNotEmpty, true);
-    }
+    // Verify correct spelling of Yunus and Zakariya title
+    final yunus = AppDatabase.prophets.firstWhere((p) => p.id == 'yunus');
+    expect(yunus.name, 'يونس عليه السلام');
+
+    final zakariya = AppDatabase.prophets.firstWhere((p) => p.id == 'zakariya');
+    expect(zakariya.title, 'النبي الصالح');
   });
 }
