@@ -6,6 +6,7 @@ class ProphetDua {
   final String text;
   final String source;
   final String explanation;
+  final String category; // 'الكل', 'من القرآن', 'جوامع الدعاء', 'الاستغفار والتوبة', 'تفريج الكرب', 'الثبات وحسن الخاتمة', 'أذكار اليوم والليلة'
   bool isFavorite;
 
   ProphetDua({
@@ -16,6 +17,7 @@ class ProphetDua {
     required this.text,
     required this.source,
     required this.explanation,
+    required this.category,
     this.isFavorite = false,
   });
 
@@ -27,6 +29,7 @@ class ProphetDua {
         'text': text,
         'source': source,
         'explanation': explanation,
+        'category': category,
         'isFavorite': isFavorite,
       };
 
@@ -38,6 +41,7 @@ class ProphetDua {
         text: json['text'] as String,
         source: json['source'] as String,
         explanation: json['explanation'] as String,
+        category: json['category'] as String? ?? 'من القرآن',
         isFavorite: json['isFavorite'] as bool? ?? false,
       );
 }

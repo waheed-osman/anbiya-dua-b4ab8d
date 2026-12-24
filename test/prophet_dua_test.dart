@@ -12,6 +12,7 @@ void main() {
       text: 'رَبَّنَا ظَلَمْنَا أَنفُسَنَا',
       source: 'سورة الأعراف',
       explanation: 'تفسير تجريبي',
+      category: 'الاستغفار والتوبة',
       isFavorite: true,
     );
 
@@ -20,6 +21,7 @@ void main() {
 
     expect(decoded.id, 'test_1');
     expect(decoded.prophetName, 'آدم عليه السلام');
+    expect(decoded.category, 'الاستغفار والتوبة');
     expect(decoded.isFavorite, true);
   });
 
@@ -33,5 +35,12 @@ void main() {
 
     final zakariya = AppDatabase.prophets.firstWhere((p) => p.id == 'zakariya');
     expect(zakariya.title, 'النبي الصالح');
+
+    // Verify Muhammad duas include authentic hadiths and categories
+    final muhammadDuas = AppDatabase.allDuas.where((d) => d.prophetId == 'muhammad').toList();
+    expect(muhammadDuas.length >= 22, true);
+    
+    final sayedIstighfar = muhammadDuas.firstWhere((d) => d.title == 'سيد الاستغفار');
+    expect(sayedIstighfar.source, 'صحيح البخاري');
   });
 }
