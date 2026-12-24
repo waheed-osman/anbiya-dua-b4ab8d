@@ -102,7 +102,7 @@ class HomeScreen extends StatelessWidget {
                             Text(
                               featuredDua.text,
                               style: const TextStyle(
-                                color: AppTheme.onHero,
+                                color: Colors.white,
                                 fontSize: 18,
                                 height: 1.6,
                                 fontFamily: 'serif',
