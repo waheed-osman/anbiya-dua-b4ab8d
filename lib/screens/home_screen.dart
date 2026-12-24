@@ -76,7 +76,7 @@ class HomeScreen extends StatelessWidget {
                           color: Colors.white.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: AppTheme.accentColor.withValues(alpha: 0.4),
+                            color: Colors.white.withValues(alpha: 0.4),
                             width: 1.5,
                           ),
                         ),
@@ -86,12 +86,12 @@ class HomeScreen extends StatelessWidget {
                             Row(
                               children: [
                                 const Icon(Icons.auto_awesome_rounded,
-                                    color: AppTheme.accentColor, size: 20),
+                                    color: Colors.white, size: 20),
                                 const SizedBox(width: 8),
                                 Text(
                                   'دعاء متجدد من: ${featuredDua.prophetName}',
                                   style: const TextStyle(
-                                    color: AppTheme.accentColor,
+                                    color: Colors.white,
                                     fontWeight: FontWeight.bold,
                                     fontSize: 14,
                                   ),
@@ -118,7 +118,7 @@ class HomeScreen extends StatelessWidget {
                                 Text(
                                   featuredDua.source,
                                   style: TextStyle(
-                                    color: Colors.white.withValues(alpha: 0.8),
+                                    color: Colors.white.withValues(alpha: 0.85),
                                     fontSize: 12,
                                   ),
                                 ),
@@ -133,11 +133,11 @@ class HomeScreen extends StatelessWidget {
                                     );
                                   },
                                   icon: const Icon(Icons.arrow_forward_rounded,
-                                      size: 16, color: AppTheme.accentColor),
+                                      size: 16, color: Colors.white70),
                                   label: const Text(
                                     'تدبر الدعاء',
                                     style: TextStyle(
-                                        color: AppTheme.accentColor,
+                                        color: Colors.white70,
                                         fontWeight: FontWeight.bold),
                                   ),
                                 ),
@@ -294,3 +294,4 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+
